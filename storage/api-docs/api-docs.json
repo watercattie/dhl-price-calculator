@@ -1,0 +1,111 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "DHL Rate Calculator API",
+        "description": "Calculate shipping rates for DHL domestic services in Germany",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "/api",
+            "description": "API Server"
+        }
+    ],
+    "paths": {
+        "/v1/rates": {
+            "post": {
+                "summary": "Calculate available shipping rates",
+                "operationId": "dd3f18066f060c420233d467229b2b9f",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "weight",
+                                    "length",
+                                    "width",
+                                    "height"
+                                ],
+                                "properties": {
+                                    "weight": {
+                                        "description": "Weight in kg (0.01-31.5)",
+                                        "type": "number",
+                                        "example": 2.5
+                                    },
+                                    "length": {
+                                        "description": "Length in cm (1-120)",
+                                        "type": "number",
+                                        "example": 40
+                                    },
+                                    "width": {
+                                        "description": "Width in cm (1-60)",
+                                        "type": "number",
+                                        "example": 30
+                                    },
+                                    "height": {
+                                        "description": "Height in cm (1-60)",
+                                        "type": "number",
+                                        "example": 20
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful rate calculation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "input": {
+                                            "type": "object"
+                                        },
+                                        "services": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "name": {
+                                                        "type": "string",
+                                                        "example": "DHL Paket 5 kg"
+                                                    },
+                                                    "price": {
+                                                        "type": "number",
+                                                        "example": 6.99
+                                                    },
+                                                    "max_weight": {
+                                                        "type": "number",
+                                                        "example": 5
+                                                    },
+                                                    "max_dimensions": {
+                                                        "type": "object"
+                                                    },
+                                                    "tracking": {
+                                                        "type": "boolean",
+                                                        "example": true
+                                                    },
+                                                    "insured_value": {
+                                                        "type": "integer",
+                                                        "example": 500
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        }
+    }
+}
