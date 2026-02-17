@@ -39,3 +39,61 @@ Imagine Pirate Ship wants to expand to the German market. In that case we'd need
 
 * DHL Pricing: https://www.dhl.de/de/privatkunden/pakete-versenden/deutschlandweit-versenden/paket-und-paeckchen.html
 * Existing Pirate Ship Rates Calculator for shipping from US for inspiration: https://www.pirateship.com/rates
+
+---
+
+## Setup
+
+### Requirements
+- PHP 8.2+
+- Composer
+
+### Installation
+
+```bash
+git clone <repository-url>
+cd deep-dive-sibylle
+composer install
+cp .env.example .env
+php artisan key:generate
+```
+
+### Run
+
+```bash
+php artisan serve
+```
+
+Open http://localhost:8000
+
+---
+
+## API
+
+### Calculate Rates
+
+```
+POST /api/rates
+Content-Type: application/json
+
+{
+  "weight": 1.5,
+  "length": 30,
+  "width": 20,
+  "height": 10
+}
+```
+
+**Response:**
+```json
+[
+  {
+    "name": "DHL Paket 2 kg",
+    "price": 4.99,
+    "maxWeight": 2,
+    "maxLength": 60,
+    "maxGirth": 90,
+    "insuredValue": 500
+  }
+]
+```
