@@ -66,34 +66,123 @@ php artisan serve
 
 Open http://localhost:8000
 
+### Development
+
+**Run Tests:**
+```bash
+php artisan test
+```
+
+**Run Tests with Coverage:**
+```bash
+php artisan test --coverage
+```
+
+**Code Style (Pint):**
+```bash
+./vendor/bin/pint
+```
+
+**Static Analysis (PHPStan Level 5):**
+```bash
+./vendor/bin/phpstan analyse
+```
+
 ---
 
 ## API
 
 ### Calculate Rates
 
-```
-POST /api/rates
-Content-Type: application/json
+Returns available DHL shipping services for a given package.
 
+**Endpoint:** `POST /api/rates`
+
+**Headers:**
+| Header | Value |
+|--------|-------|
+| Content-Type | application/json |
+| Accept | application/json |
+
+**Request Body:**
+| Field | Type | Required | Constraints | Description |
+|-------|------|----------|-------------|-------------|
+| weight | number | ✓ | 0.01 – 31.5 | Package weight in kg |
+| length | number | ✓ | 1 – 120 | Length in cm |
+| width | number | ✓ | 1 – 60 | Width in cm |
+| height | number | ✓ | 1 – 60 | Height in cm |
+
+**Example Request:**
+```bash
+curl -X POST http://localhost:8000/api/rates \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{"weight": 1.5, "length": 40, "width": 25, "height": 15}'
+```
+
+**Success Response (200):**
+```json
 {
-  "weight": 1.5,
-  "length": 30,
-  "width": 20,
-  "height": 10
+  "input": {
+    "weight": 1.5,
+    "length": 40,
+    "width": 25,
+    "height": 15
+  },
+  "services": [
+    {
+      "id": "paeckchen_m",
+      "name": "Päckchen M",
+      "price": 5.19,
+      "max_weight": 2,
+      "max_dimensions": {
+        "length": 60,
+        "width": 30,
+        "height": 15
+      },
+      "insured_value": null,
+      "tracking": false
+    },
+    {
+      "id": "paket_2kg",
+      "name": "DHL Paket 2 kg",
+      "price": 6.19,
+      "max_weight": 2,
+      "max_dimensions": {
+        "length": 60,
+        "width": 30,
+        "height": 15
+      },
+      "insured_value": 500,
+      "tracking": true
+    }
+  ]
 }
 ```
 
-**Response:**
+**Validation Error Response (422):**
 ```json
-[
-  {
-    "name": "DHL Paket 2 kg",
-    "price": 4.99,
-    "maxWeight": 2,
-    "maxLength": 60,
-    "maxGirth": 90,
-    "insuredValue": 500
+{
+  "message": "The weight field is required.",
+  "errors": {
+    "weight": ["The weight field is required."]
   }
-]
+}
 ```
+
+**Response Fields:**
+| Field | Type | Description |
+|-------|------|-------------|
+| id | string | Unique service identifier |
+| name | string | Display name |
+| price | number | Price in EUR (online price) |
+| max_weight | number | Maximum weight in kg |
+| max_dimensions | object | Maximum dimensions (length, width, height) in cm |
+| insured_value | number \| null | Liability coverage in EUR (null = no coverage) |
+| tracking | boolean | Shipment tracking available |
+
+**Business Rules:**
+- Dimensions are normalized (longest side = length)
+- Girth formula: length + 2×width + 2×height (max 300 cm)
+- Services sorted by price (cheapest first)
+- Empty array if no services match
