@@ -2,17 +2,17 @@
 
 namespace Tests\Unit;
 
-use App\Services\RateCalculatorService;
+use App\Services\DhlRateCalculator;
 use Tests\TestCase;
 
-class RateCalculatorServiceTest extends TestCase
+class DhlRateCalculatorTest extends TestCase
 {
-    private RateCalculatorService $calculator;
+    private DhlRateCalculator $calculator;
 
     protected function setUp(): void
     {
         parent::setUp();
-        $this->calculator = new RateCalculatorService;
+        $this->calculator = new DhlRateCalculator;
     }
 
     public function test_small_package_fits_all_services(): void

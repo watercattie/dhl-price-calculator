@@ -2,15 +2,10 @@
 
 namespace App\Services;
 
-class RateCalculatorService
+use App\Contracts\RateCalculatorInterface;
+
+class DhlRateCalculator implements RateCalculatorInterface
 {
-    /**
-     * @param  float  $weight  Weight in kg
-     * @param  float  $length  Length in cm
-     * @param  float  $width  Width in cm
-     * @param  float  $height  Height in cm
-     * @return array Available services sorted by price (cheapest first)
-     */
     public function calculate(float $weight, float $length, float $width, float $height): array
     {
         $services = config('dhl_services.services');
