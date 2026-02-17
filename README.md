@@ -1,5 +1,15 @@
 # DHL Domestic Rate Calculator MVP
 
+![Tests](https://img.shields.io/badge/tests-22%20passed-brightgreen)
+![Coverage](https://img.shields.io/badge/coverage-80.3%25-green)
+![PHPStan](https://img.shields.io/badge/PHPStan-level%205-blueviolet)
+
+**Time spent:** ~7 hours
+
+**Note:** AI assistance (GitHub Copilot) was used during development.
+
+---
+
 Please note down the time you're working on this task.
 We think you shouldn't need to work for more than ~1 day on it. If you think that's not enough, please get in touch with us and we'll discuss whether we can skip some of the acceptance criteria.
 It's OK if not everything is perfect, we can discuss those things in our meeting.
@@ -108,6 +118,18 @@ php artisan test
 ```bash
 php artisan test --coverage
 ```
+
+**Coverage Summary:**
+
+| Component | Coverage |
+|-----------|----------|
+| DhlRateCalculator | 100% |
+| RateController | 100% |
+| RateRequestData | 100% |
+| RateCalculatorInterface | 100% |
+| **Total** | **80.3%** |
+
+*Note: Unused Laravel scaffolding (User model, TelescopeServiceProvider) lowers overall coverage.*
 
 **Code Style (Pint):**
 
